@@ -25,4 +25,4 @@ Use [Discussions](https://github.com/GetAster/ax/discussions) for questions and 
 
 ## Report a security problem
 
-Use [Report a vulnerability](https://github.com/GetAster/ax/security/advisories/new), which sends your report privately. Do not open a public issue for a security problem. [SECURITY.md](SECURITY.md) says what to include.
+Use [Report a vulnerability](https://github.com/GetAster/ax/security/advisories/new), which sends your report privately, or write to security@getaster.now. Do not open a public issue for a security problem. [SECURITY.md](SECURITY.md) says what to include.

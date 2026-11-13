@@ -5,7 +5,7 @@ contact_links:
     about: Questions about installing or using ax, and ideas you want to talk through first.
   - name: Report a security problem
     url: https://github.com/GetAster/ax/security/advisories/new
-    about: Send a private report. Do not open a public issue for a security problem.
+    about: Send a private report here or to security@getaster.now. Do not open a public issue for a security problem.
   - name: Documentation
     url: https://ax.getaster.now/docs/
     about: Guides and reference for jobs, file transfer and agent messaging.

@@ -1,0 +1,56 @@
+name: Report a problem
+description: Something in ax did not work as the documentation says.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you were doing, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command-and-output
+    attributes:
+      label: Command and output
+      description: The command you ran and what it printed. Remove host names, addresses, keys and tokens first.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ax version
+      description: The output of `ax --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      description: The machine where you ran the command.
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - WSL
+    validations:
+      required: true
+  - type: input
+    id: runner
+    attributes:
+      label: Runner
+      description: If a runner was involved, its operating system and how it was installed (for example "Ubuntu 24.04, ax deploy ssh, user mode").
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Harness
+      description: Where the command was run from.
+      options:
+        - Claude Code
+        - Codex
+        - opencode
+        - Terminal
+        - Other
+    validations:
+      required: true

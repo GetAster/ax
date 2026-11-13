@@ -1,0 +1,21 @@
+name: Suggest a change
+description: Something ax does not do yet, or could do better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What you are trying to do
+      description: The task, and where ax gets in the way or leaves a gap.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: The workaround you use now, if you have one.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: The change you have in mind, if you have one.

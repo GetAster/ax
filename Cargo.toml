@@ -1,0 +1,47 @@
+[workspace]
+members = ["crates/ax-runtime", "crates/ax-workspace", "crates/ax", "crates/ax-messaging", "crates/ax-platform", "crates/aster-exec", "crates/aster-exec-contract", "crates/aster-exec-client", "crates/aster-cli-kit", "crates/aster-diagnostics", "crates/aster-config", "crates/aster-keystore"]
+default-members = ["crates/ax"]
+resolver = "2"
+
+[workspace.package]
+rust-version = "1.96"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+tokio = { version = "1", features = ["full"] }
+libc = "0.2"
+# Upgrade signer and verifier dependencies together, with the signed-record tests.
+ed25519-dalek = "=3.0.0-rc.0"
+# Qualify engine upgrades against retained databases and the release matrix.
+redb = "=4.5.0"
+turso = { version = "=0.8.3", default-features = false }
+
+# Unsafe policy: every unsafe block must carry a SAFETY comment, enforced
+# at deny. (Clippy namespace: rustc does not know this lint.)
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+# Keep routine build/test diagnostics useful without full dependency DWARF,
+# consistently on every supported host rather than relying on user Cargo config.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Opt in when source-level workspace debugging is needed.
+[profile.debugging]
+inherits = "dev"
+debug = true
+split-debuginfo = "packed"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[profile.dist]
+inherits = "release"
+strip = "symbols"
+lto = "thin"
+codegen-units = 1

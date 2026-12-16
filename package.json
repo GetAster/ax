@@ -1,0 +1,15 @@
+{
+  "name": "agentxchange-docs",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.2.15",
+  "engines": {
+    "bun": ">=1.2.15"
+  },
+  "scripts": {
+    "docs:build": "bun scripts/build-docs.ts"
+  },
+  "devDependencies": {
+    "@getaster/docs": "file:vendor/getaster-docs-0.1.0.tgz"
+  }
+}

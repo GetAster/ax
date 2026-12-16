@@ -1,0 +1,24 @@
+[graph]
+all-features = false
+exclude-dev = true
+
+[advisories]
+unmaintained = "none"
+unsound = "all"
+yanked = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = [
+    "https://github.com/rust-lang/crates.io-index",
+]
+required-git-spec = "rev"
+
+[licenses]
+allow = [
+    "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "MIT", "MIT-0",
+    "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "CC0-1.0",
+    "Unicode-3.0", "Unicode-DFS-2016", "OpenSSL", "BSL-1.0", "0BSD",
+    "MPL-2.0", "Unlicense", "CDLA-Permissive-2.0",
+]

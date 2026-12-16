@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 300">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <!-- Lifecycle steps -->
+  <rect class="step" x="10" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="90" y="66" text-anchor="middle">Submit</text>
+  <text x="90" y="88" text-anchor="middle">executable + argv</text>
+  <text x="90" y="106" text-anchor="middle">request ID saved</text>
+  <text x="90" y="124" text-anchor="middle">receipt: job ID</text>
+
+  <path class="arrow" d="M170 95H190" marker-end="url(#arrow)"/>
+  <text class="note" x="180" y="30" text-anchor="middle">accept</text>
+
+  <rect class="step" x="190" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="270" y="66" text-anchor="middle">Supervise</text>
+  <text x="270" y="88" text-anchor="middle">runner records</text>
+  <text x="270" y="106" text-anchor="middle">the request</text>
+  <text x="270" y="124" text-anchor="middle">owns the process</text>
+
+  <path class="arrow" d="M350 95H370" marker-end="url(#arrow)"/>
+  <text class="note" x="360" y="30" text-anchor="middle">run</text>
+
+  <rect class="step" x="370" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="450" y="66" text-anchor="middle">Retain</text>
+  <text x="450" y="88" text-anchor="middle">stdout, stderr</text>
+  <text x="450" y="106" text-anchor="middle">exit code or signal</text>
+  <text x="450" y="124" text-anchor="middle">output cursor</text>
+
+  <path class="arrow" d="M530 95H550" marker-end="url(#arrow)"/>
+  <text class="note" x="540" y="30" text-anchor="middle">job ID</text>
+
+  <rect class="step" x="550" y="40" width="184" height="110" rx="6"/>
+  <text class="label" x="642" y="66" text-anchor="middle">Recover</text>
+  <text x="642" y="88" text-anchor="middle">same job ID</text>
+  <text x="642" y="106" text-anchor="middle">status, watch, output</text>
+  <text x="642" y="124" text-anchor="middle">no resubmission</text>
+
+  <!-- Ownership while the client is away -->
+  <rect class="panel" x="10" y="170" width="160" height="100" rx="8"/>
+  <text class="label" x="22" y="192">Client</text>
+  <text class="note" x="22" y="214">Submits once and</text>
+  <text class="note" x="22" y="232">keeps the job ID.</text>
+  <text class="note" x="22" y="250">The client can leave.</text>
+
+  <rect class="panel" x="190" y="170" width="340" height="100" rx="8"/>
+  <text class="label" x="202" y="192">Runner</text>
+  <text class="note" x="202" y="214">Accepts the request, owns the</text>
+  <text class="note" x="202" y="232">process and retains status and</text>
+  <text class="note" x="202" y="250">output while the client is gone.</text>
+
+  <rect class="panel" x="550" y="170" width="184" height="100" rx="8"/>
+  <text class="label" x="562" y="192">Client</text>
+  <text class="note" x="562" y="214">Returns in another</text>
+  <text class="note" x="562" y="232">session with the</text>
+  <text class="note" x="562" y="250">same job ID.</text>
+</svg>

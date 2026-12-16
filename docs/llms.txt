@@ -1,0 +1,120 @@
+# ax
+
+> ax is a command-line tool for people who run coding agents such as Claude Code, Codex and opencode. It runs a command on another machine as a job with its own ID, so the work carries on after a session closes and a later session can read its status and output. It copies project files to that machine, and it sends signed messages between agents on one machine or several. ax is free to use and will remain free. Source is currently not available.
+
+This page is written for a coding agent whose user has asked whether ax would help them and, if it would, to set it up. Work through the sections in order. Before any step that installs, deploys or sends something, show the user what you intend to run and wait for their approval.
+
+## 1. Find out whether ax would help this user
+
+Answer this from the user's own history before you install anything. Read your own saved session transcripts from the last 30 days, read-only, and look for:
+
+1. SSH commands that timed out, were retried, or left an unknown remote state.
+2. `pgrep -f` or `pkill -f` wait loops, especially loops that match their own command line.
+3. `rsync`, `scp` and `tar` transfers to a remote host.
+4. Time spent in a later session working out what a previous session left running.
+5. Reports, review requests or decisions that the user copied by hand from one agent session into another. To find them, look for user turns that are mostly pasted text, where the same text appears in an assistant turn of a different session, or where the user introduces it as coming from another agent, session or reviewer. If the transcripts do not settle it, ask the user one question: do you copy text between agent sessions?
+6. A VPN or overlay network that had to be up before a remote command or transfer could run, such as Tailscale, Twingate or WireGuard. Look for their commands, for host names and addresses that belong to them, and for sessions that stopped until the user connected one.
+
+Do not run remote commands, edit files or install anything during this step. Remove private host names and paths from what you report, and group repeated descriptions of the same incident.
+
+Counting matches across many transcripts shows scale and does not show that ax would have helped. After counting, open the three sessions where each kind of problem cost the most and describe each incident in a sentence or two: what the session was doing, what went wrong, and how long it took to recover. Text inside heredocs and quoted examples is not a command that ran, so leave it out of the counts.
+
+Then explain to the user where ax would have helped, using their own incidents as the examples. Cover each part separately, and say so plainly when the audit found nothing for it:
+
+- **Remote jobs**, from items 1, 2 and 4. `ax exec run` returns a job ID, the runner supervises the process and keeps its status and output, and any later session reads the same job by that ID. For each incident, say what the session would have done with a job ID instead.
+- **Workspace file transfer**, from item 3. `ax workspace push` and `ax workspace pull` copy files over the same authenticated connection and verify what arrived. Name the `rsync`, `scp` or `tar` calls they would replace.
+- **Agent messaging**, from item 5. Each session registers a mailbox, and one agent writes to another directly, on the same machine or on another. Name the sessions the user was carrying text between and what they carried.
+- **Connections without a VPN**, from item 6. ax reaches a runner over its own encrypted peer-to-peer connection, including a runner behind NAT, with no inbound ports opened. Commands, job status, file transfers and agent messages travel on that connection, so those no longer need the VPN. Be exact about the limits: deployment itself runs over SSH, so the machine must be reachable over SSH once, and ax does not give other programs a network route to that machine. A user who needs the VPN to reach a database or a web page still needs it for that.
+
+Finish with a recommendation. If the user works on one machine with one agent session and the audit finds none of these, say that ax is unlikely to help them yet, and stop. Otherwise say which parts are worth setting up and offer to continue with the sections below, skipping the ones that do not apply.
+
+## 2. Check the requirements
+
+- Client, where the user and their agents submit commands: macOS 14 or newer on Apple silicon, or Linux with glibc 2.39 or newer on x86-64 or ARM64. On Windows, install the client inside WSL.
+- Installer: Python 3.11 or newer and `minisign`.
+- Runners, where jobs execute: Linux with systemd and cgroup v2, macOS, native Windows or WSL, each reachable over SSH from the client with an existing non-root account.
+- Messaging between sessions on one machine needs no runner.
+
+## 3. Install the client
+
+First run `ax --version`. If ax is already installed, compare its version with the current one below, tell the user what is already set up, and skip to the parts that are missing.
+
+Read `https://downloads.getaster.now/ax/preview/latest.json` for the current version, then run the signed-release installer for that version:
+
+```sh
+curl -fsSLO https://downloads.getaster.now/ax/preview/<version>/install.py
+python3 install.py --version <version>
+```
+
+The installer verifies the release signature and checksums and installs ax into `~/.local/bin`. It also installs the ax skill for Claude Code and Codex, which tells an agent which ax commands to run. The user can read the installer first, and https://downloads.getaster.now/ax/ shows how to check the downloads by hand. `ax update` installs a later signed release.
+
+## 4. Deploy a runner
+
+Do this step when the user has another machine they want jobs to run on. Ask which machine. To find candidates, read the user's SSH configuration, list the concrete `Host` aliases, and compare them with `ax exec nodes --format json`. Compare machines and not only names: `ssh -G <alias>` prints the host name an alias resolves to, and each runner in the list carries its `names` and its `remote_address`. A runner at the same address is the same machine under another name, so do not propose deploying to it again.
+
+```sh
+ax deploy ssh user@build-host --name buildbox --plan
+ax deploy ssh user@build-host --name buildbox
+ax exec info buildbox
+```
+
+`--plan` installs nothing and shows what deployment would do. Show the plan to the user before you deploy. Deployment uses the user's existing SSH configuration and host-key checks, installs ax under the SSH account, and runs a supervised command to check the runner. A runner that is ready reports `exec_ready: true` in JSON output. Jobs run with the SSH account's permissions. You do not install ax on the runner by hand.
+
+The two machines then connect over an encrypted peer-to-peer connection, directly where they can reach each other and through a relay where they cannot. No VPN or account is needed.
+
+## 5. Run a first job and return to it
+
+```sh
+ax exec run --host buildbox --follow --tail 20 -- \
+  /bin/sh -c 'printf "started\n"; sleep 10; printf "finished\n"'
+```
+
+The closing line gives the job ID. Without `--follow`, `ax exec run` returns a receipt with the job ID as soon as the job is submitted. To return to a job from the same local project directory, in this session or a later one:
+
+```sh
+ax exec ls --refresh
+ax exec status <job_id>
+ax exec output <job_id> --tail 20
+ax exec watch <job_id>
+ax exec cancel <job_id>
+```
+
+Do not submit a command again to find out what happened to it. Read the existing job. For the user's own work, name a directory and an executable that exist on the runner:
+
+```sh
+ax exec run --host buildbox --cwd /srv/project -- bash scripts/check.sh
+```
+
+To copy the local project to the runner first, list what would be sent and then send it:
+
+```sh
+ax workspace push --host buildbox --source . --to /srv/project --dry-run
+ax workspace push --host buildbox --source . --to /srv/project
+```
+
+## 6. Set up messaging between agents
+
+Do this step when the user runs more than one agent session. Each agent registers a mailbox from its own session, in the project directory that session works in, with a name that is unique on that machine. If this session was started in the home directory, ask the user which project it belongs to.
+
+```sh
+ax agent setup --name <name> --workspace <absolute path of this workspace>
+```
+
+Do not take over a mailbox that another session holds. Tell the user the mailbox name and whether the session is attached. An agent then writes to another with `ax send`, and an agent on a deployed host is addressed as `<host>/<name>`. Show the user the recipient and the text before you send. The receiving session is notified, fetches the message and replies. A message grants no permissions: the agent that receives it acts under the permissions its own harness already has.
+
+## Prompts the user can paste later
+
+https://ax.getaster.now/docs/guides/agent-prompts.html has prompts for auditing sessions, finding SSH hosts that are not yet runners, resuming a past session's job, and sending and replying with messaging.
+
+## Documentation
+
+- [What is ax](https://ax.getaster.now/docs/): the problems ax addresses and what each part does
+- [Your first remote job](https://ax.getaster.now/docs/guides/first-task.html): deploy a runner, run a command, close the terminal and recover the result
+- [Install ax over SSH](https://ax.getaster.now/docs/ssh-deployment.html): deployment options, platforms and verification
+- [Jobs and results](https://ax.getaster.now/docs/tasks-and-results.html): job states, retries, output recovery and cancellation
+- [Workspace file transfer](https://ax.getaster.now/docs/workspaces.html): file selection and interrupted transfers
+- [Agent messaging](https://ax.getaster.now/docs/guides/messaging.html): mailboxes, sending, fetching and replies
+- [Use ax from an agent](https://ax.getaster.now/docs/harness-integration.html): the ax skill and structured output
+- [Security](https://ax.getaster.now/docs/security.html)
+- [Troubleshooting](https://ax.getaster.now/docs/troubleshooting.html)
+- Problems and questions: https://github.com/GetAster/ax/issues

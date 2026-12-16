@@ -1,0 +1,10 @@
+{
+  "secret_false_positives": [
+    {
+      "rule": "generic-api-key",
+      "path": "third_party/portal/crates/portal-cas/src/policy/records.rs",
+      "reason": "A public run identifier in a historical status serialization fixture, not a credential. Deleting the vendored file does not remove it from history scanned by release checks. The allowlist is restricted to the exact identifier, path and rule."
+    }
+  ],
+  "advisory_exceptions": []
+}

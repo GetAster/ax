@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect class="panel" x="2" y="4" width="276" height="118" rx="8"/>
+  <text class="label" x="14" y="26">Client</text>
+  <text class="note" x="14" y="46">Submits once and keeps the job ID.</text>
+  <rect class="step" x="12" y="58" width="256" height="52" rx="4"/>
+  <text class="label" x="140" y="80" text-anchor="middle">Submit</text>
+  <text x="140" y="100" text-anchor="middle">executable + argv, request ID</text>
+
+  <path class="arrow" d="M140 122V148" marker-end="url(#arrow)"/>
+  <text class="note" x="150" y="141">accept</text>
+
+  <rect class="panel" x="2" y="150" width="276" height="270" rx="8"/>
+  <text class="label" x="14" y="172">Runner</text>
+  <text class="note" x="14" y="192">Keeps the job while the client is gone.</text>
+  <rect class="step" x="12" y="204" width="256" height="72" rx="4"/>
+  <text class="label" x="140" y="226" text-anchor="middle">Supervise</text>
+  <text x="140" y="248" text-anchor="middle">records the request and</text>
+  <text x="140" y="266" text-anchor="middle">owns the process</text>
+
+  <path class="arrow" d="M140 278V296" marker-end="url(#arrow)"/>
+
+  <rect class="step" x="12" y="298" width="256" height="72" rx="4"/>
+  <text class="label" x="140" y="320" text-anchor="middle">Retain</text>
+  <text x="140" y="342" text-anchor="middle">stdout, stderr, exit</text>
+  <text x="140" y="360" text-anchor="middle">code or signal</text>
+
+  <text class="note" x="14" y="390">The client can close or lose</text>
+  <text class="note" x="14" y="408">its session here.</text>
+
+  <path class="arrow" d="M140 424V450" marker-end="url(#arrow)"/>
+  <text class="note" x="150" y="443">same job ID</text>
+
+  <rect class="panel" x="2" y="452" width="276" height="118" rx="8"/>
+  <text class="label" x="14" y="474">Client</text>
+  <text class="note" x="14" y="494">Returns in another session.</text>
+  <rect class="step" x="12" y="506" width="256" height="52" rx="4"/>
+  <text class="label" x="140" y="528" text-anchor="middle">Recover</text>
+  <text x="140" y="548" text-anchor="middle">same job ID; no resubmission</text>
+</svg>

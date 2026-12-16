@@ -1,0 +1,18 @@
+# Standalone checker crate: deliberately NOT a member of the repo workspace
+# (the signed surface tally keeps workspace members at 8 after 3b), so it
+# declares its own empty workspace and pins dependencies in its own Cargo.lock.
+[workspace]
+
+[package]
+name = "module-edges"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96"
+publish = false
+
+[dependencies]
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+
+[profile.release]
+debug = 0

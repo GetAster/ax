@@ -1,0 +1,7 @@
+/* Prompts for the reader to paste into a coding agent are fenced as `markdown`.
+   They are prose, so they use the article font and wrap to the block's width;
+   the shared code styles keep long lines on one line for commands and output. */
+.ref-main pre:has(> code.language-markdown) { white-space:pre-wrap; }
+.ref-main pre > code.language-markdown { font:15px/1.7 Geist,system-ui,sans-serif; white-space:pre-wrap; overflow-wrap:break-word; }
+.ref-main pre > code.language-markdown .prompt-code { font:12.5px/1.7 "IBM Plex Mono",ui-monospace,monospace; background:var(--code); padding:2px 4px; border-radius:4px; white-space:nowrap; }
+@media(max-width:640px) { .ref-main pre > code.language-markdown .prompt-code { white-space:pre-wrap; } }

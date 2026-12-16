@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export AX_KEYSTORE="${AX_KEYSTORE:-file}"
+exec "${AX_DEV_BINARY:-$HOME/.local/libexec/ax-dev}" "$@"

@@ -1,0 +1,42 @@
+[package]
+name = "ax-platform"
+version = "0.3.456"
+edition = "2024"
+rust-version.workspace = true
+description = "Operating-system identity, private-file and Windows security primitives shared by the ax crates."
+license.workspace = true
+repository = "https://github.com/GetAster/ax"
+publish = false
+
+[features]
+# Helpers (DACL application, registry environment, private-file
+# verification, unnamed Unix principals); production builds compile without
+# them.
+test-support = []
+
+[dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+# Windows security descriptors, token SIDs and private state objects. Kept
+# target-scoped so macOS and Linux builds never depend on Windows FFI crates.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Environment",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

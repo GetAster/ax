@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 320">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <!-- Delivery stages -->
+  <rect class="step" x="10" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="90" y="66" text-anchor="middle">Send</text>
+  <text x="90" y="88" text-anchor="middle">signed message</text>
+  <text x="90" y="106" text-anchor="middle">message ID</text>
+  <text x="90" y="124" text-anchor="middle">local queue</text>
+
+  <path class="arrow" d="M170 95H190" marker-end="url(#arrow)"/>
+  <text class="note" x="180" y="30" text-anchor="middle">queue</text>
+
+  <rect class="step" x="190" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="270" y="66" text-anchor="middle">Forward</text>
+  <text x="270" y="88" text-anchor="middle">sender daemon</text>
+  <text x="270" y="106" text-anchor="middle">retains original</text>
+  <text x="270" y="124" text-anchor="middle">retries 3 days</text>
+
+  <path class="arrow" d="M350 95H370" marker-end="url(#arrow)"/>
+  <text class="note" x="360" y="30" text-anchor="middle">deliver</text>
+
+  <rect class="step" x="370" y="40" width="160" height="110" rx="6"/>
+  <text class="label" x="450" y="66" text-anchor="middle">Accept</text>
+  <text x="450" y="88" text-anchor="middle">receiving host</text>
+  <text x="450" y="106" text-anchor="middle">durable acceptance</text>
+  <text x="450" y="124" text-anchor="middle">sender can stop</text>
+
+  <path class="arrow" d="M530 95H550" marker-end="url(#arrow)"/>
+  <text class="note" x="540" y="30" text-anchor="middle">notify</text>
+
+  <rect class="step" x="550" y="40" width="184" height="110" rx="6"/>
+  <text class="label" x="642" y="66" text-anchor="middle">Fetch</text>
+  <text x="642" y="88" text-anchor="middle">recipient agent</text>
+  <text x="642" y="106" text-anchor="middle">records delivered</text>
+  <text x="642" y="124" text-anchor="middle">reply to sender</text>
+
+  <!-- Who owns each stage -->
+  <rect class="panel" x="10" y="170" width="340" height="110" rx="8"/>
+  <text class="label" x="22" y="192">Sender</text>
+  <text class="note" x="22" y="214">The daemon keeps the original until the</text>
+  <text class="note" x="22" y="232">destination accepts it. Retry window:</text>
+  <text class="note" x="22" y="250">three days.</text>
+
+  <rect class="panel" x="370" y="170" width="160" height="110" rx="8"/>
+  <text class="label" x="382" y="192">Receiving host</text>
+  <text class="note" x="382" y="214">Accepts once, then</text>
+  <text class="note" x="382" y="232">owns delivery.</text>
+
+  <rect class="panel" x="550" y="170" width="184" height="110" rx="8"/>
+  <text class="label" x="562" y="192">Recipient</text>
+  <text class="note" x="562" y="214">Fetch marks pickup.</text>
+  <text class="note" x="562" y="232">Reply goes to the</text>
+  <text class="note" x="562" y="250">authenticated sender.</text>
+
+  <text class="note" x="372" y="306" text-anchor="middle">Host acceptance and agent pickup are separate states. Only fetch marks pickup.</text>
+</svg>

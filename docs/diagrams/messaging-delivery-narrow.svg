@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 620">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0 0L10 5L0 10Z"/>
+    </marker>
+  </defs>
+
+  <rect class="panel" x="2" y="4" width="276" height="220" rx="8"/>
+  <text class="label" x="14" y="26">Sender</text>
+  <text class="note" x="14" y="46">The daemon keeps the original.</text>
+  <rect class="step" x="12" y="58" width="256" height="56" rx="4"/>
+  <text class="label" x="140" y="80" text-anchor="middle">Send</text>
+  <text x="140" y="100" text-anchor="middle">signed message, message ID</text>
+
+  <path class="arrow" d="M140 116V132" marker-end="url(#arrow)"/>
+
+  <rect class="step" x="12" y="134" width="256" height="72" rx="4"/>
+  <text class="label" x="140" y="156" text-anchor="middle">Forward</text>
+  <text x="140" y="178" text-anchor="middle">retains the original,</text>
+  <text x="140" y="196" text-anchor="middle">retries for three days</text>
+
+  <path class="arrow" d="M140 224V250" marker-end="url(#arrow)"/>
+  <text class="note" x="150" y="243">deliver</text>
+
+  <rect class="panel" x="2" y="252" width="276" height="150" rx="8"/>
+  <text class="label" x="14" y="274">Receiving host</text>
+  <text class="note" x="14" y="294">Accepts the message once.</text>
+  <rect class="step" x="12" y="306" width="256" height="56" rx="4"/>
+  <text class="label" x="140" y="328" text-anchor="middle">Accept</text>
+  <text x="140" y="348" text-anchor="middle">durable acceptance</text>
+  <text class="note" x="14" y="386">The sender can stop forwarding.</text>
+
+  <path class="arrow" d="M140 406V432" marker-end="url(#arrow)"/>
+  <text class="note" x="150" y="425">notify</text>
+
+  <rect class="panel" x="2" y="434" width="276" height="174" rx="8"/>
+  <text class="label" x="14" y="456">Recipient</text>
+  <text class="note" x="14" y="476">Only fetch marks pickup.</text>
+  <rect class="step" x="12" y="488" width="256" height="56" rx="4"/>
+  <text class="label" x="140" y="510" text-anchor="middle">Fetch</text>
+  <text x="140" y="530" text-anchor="middle">records delivered</text>
+  <text class="note" x="14" y="568">Reply goes to the</text>
+  <text class="note" x="14" y="586">authenticated sender.</text>
+</svg>

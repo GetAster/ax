@@ -1,0 +1,18 @@
+# Scoped release-gate exclusions. Grype loads this file from the checkout
+# root. Keep each entry specific (vulnerability + package + version) so it
+# stops matching when the dependency is bumped, and always state why the
+# finding does not apply to the shipped binary.
+ignore:
+  - vulnerability: CVE-2026-119586
+    namespace: nvd:cpe
+    package:
+      name: sqlite
+      version: 3.54.1
+    reason: >
+      The CVE is in the sqlite3 command-line shell: ".recover" emits
+      attacker-planted dot-commands from a database schema, which
+      ".shell"/".system" then execute. ax embeds sqlite only as a library
+      (rusqlite's bundled build compiles the core amalgamation); the CLI
+      shell (src/shell.c.in) and the recover extension
+      (ext/recover/sqlite3recover.c) are not compiled or shipped, so the
+      vulnerable command is absent from the binary.

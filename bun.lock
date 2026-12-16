@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "agentxchange-docs",
+      "devDependencies": {
+        "@getaster/docs": "file:vendor/getaster-docs-0.1.0.tgz",
+      },
+    },
+  },
+  "packages": {
+    "@getaster/docs": ["@getaster/docs@vendor/getaster-docs-0.1.0.tgz", { "dependencies": { "highlight.js": "11.12.0", "marked": "15.0.12" } }],
+
+    "highlight.js": ["highlight.js@11.12.0", "", {}, "sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg=="],
+
+    "marked": ["marked@15.0.12", "", { "bin": { "marked": "bin/marked.js" } }, "sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA=="],
+  }
+}

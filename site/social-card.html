@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source of site/social-card.png, the link preview image. Render at 1200x630:
+     copy this file into a built dist/docs, open it there and capture the page. -->
+<html lang="en"><head><meta charset="utf-8"><title>ax social card</title>
+<style>
+@font-face{font-family:Geist;src:url(docs-assets/brand/geist/Geist-VariableFont_wght.ttf);font-weight:100 900}
+@font-face{font-family:'IBM Plex Mono';src:url(docs-assets/brand/ibm-plex-mono/IBMPlexMono-Regular.ttf)}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:Geist,Arial,sans-serif;color:#fff;background:#173d2b radial-gradient(circle at 88% 10%,#2c6145 0,transparent 60%);display:grid;grid-template-columns:1.12fr 1fr;gap:44px;padding:58px 64px 54px}
+.brand{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:650;letter-spacing:-1.6px}
+.brand img{width:46px;height:46px;border-radius:10px}
+.kicker{font-size:15px;letter-spacing:1.6px;color:#d7f18e;margin:34px 0 18px}
+h1{font-size:60px;line-height:1.07;letter-spacing:-2.4px;font-weight:600;margin:0}
+h1 span{color:#d7f18e}
+.sub{font-size:23px;line-height:1.5;color:#e3ebdb;margin:26px 0 0;max-width:560px}
+.left{display:flex;flex-direction:column}
+.foot{margin-top:auto;font-size:19px;color:#b9cbb3;display:flex;gap:22px}
+.foot b{color:#fff;font-weight:550}
+.right{display:grid;align-content:center;gap:18px}
+.job,.msg{border-radius:14px;padding:18px 22px;color:#202d2c}
+.job{background:#0f2a1d;color:#e3ebdb;border:1px solid #2f5a43;font:16px/1.75 'IBM Plex Mono',monospace}
+.job i{font-style:normal;color:#d7f18e}
+.msg{background:#f6f9f0;border-radius:14px 14px 14px 4px;max-width:92%}
+.msg.reply{background:#dcecc0;border-radius:14px 14px 4px 14px;justify-self:end}
+.msg small{display:block;font:13px/1.6 'IBM Plex Mono',monospace;color:#526653;margin-bottom:6px}
+.msg p{margin:0;font-size:19px;line-height:1.42;font-weight:450}
+</style></head><body>
+<div class="left">
+  <div class="brand"><img src="aster-mark.svg" alt="">ax</div>
+  <p class="kicker">REMOTE JOBS · FILE TRANSFERS · AGENT MESSAGES</p>
+  <h1>Remote commands <span>you can return to.</span></h1>
+  <p class="sub">Run jobs on your other machines and let your coding agents message each other.</p>
+  <p class="foot"><b>ax.getaster.now</b><span>Free to use</span></p>
+</div>
+<div class="right">
+  <div class="job"><i>$</i> ax exec run --host buildbox -- make test<br><i>job</i> 7c1e… running · output kept<br><i>$</i> ax exec watch 7c1e…</div>
+  <div class="msg"><small>laptop/assistant → buildbox/reviewer</small><p>“Please review branch cancel-fix before I start on retries.”</p></div>
+  <div class="msg reply"><small>buildbox/reviewer → laptop/assistant</small><p>“Two findings, both in the cancel path.”</p></div>
+</div>
+</body></html>

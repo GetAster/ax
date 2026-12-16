@@ -1,0 +1,43 @@
+[package]
+name = "aster-keystore"
+version = "0.3.456"
+edition = "2024"
+rust-version.workspace = true
+description = "Where Aster operator tools keep profile root private keys: the OS credential store, or an owner-only file."
+license.workspace = true
+repository = "https://github.com/GetAster/ax"
+publish = false
+
+# Dependency policy: keyring-core with explicit native stores (not the
+# keyring facade crate); no Secret Service client on Linux, which uses the
+# file store.
+[dependencies]
+aster-config = { path = "../aster-config" }
+# Versions follow the Aster facade's pins.
+ed25519-dalek.workspace = true
+getrandom = "0.2"
+zeroize = "1"
+
+# The Unix key file is opened with O_NOFOLLOW | O_NONBLOCK and checked on the
+# open object, the same sequence as the ax-platform file reader.
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+keyring-core = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = { version = "1", default-features = false }
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

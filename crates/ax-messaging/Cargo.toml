@@ -1,0 +1,60 @@
+[package]
+name = "ax-messaging"
+version = "0.3.651"
+edition = "2024"
+rust-version.workspace = true
+description = "AgentXchange's internal durable messaging and local session runtime"
+license.workspace = true
+publish = false
+
+[features]
+test-support = []
+
+[dependencies]
+ax-runtime = { path = "../ax-runtime" }
+ax-platform = { path = "../ax-platform" }
+aster-exec = { path = "../aster-exec", features = ["service"] }
+aster-exec-client = { path = "../aster-exec-client" }
+fs2 = "0.4"
+uuid = { version = "1", features = ["v4"] }
+ulid = "1"
+hex = "0.4"
+aster-diagnostics = { path = "../aster-diagnostics", features = ["platform-errors"] }
+aster-config = { path = "../aster-config" }
+aster-keystore = { path = "../aster-keystore" }
+anyhow = { workspace = true }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+futures-util = { version = "0.3", features = ["sink"] }
+tokio = { workspace = true }
+zeroize = "1"
+tracing = "0.1"
+base64 = "0.22"
+sha2 = "0.10"
+ed25519-dalek.workspace = true
+tempfile = "3"
+turso.workspace = true
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+tokio-websockets = { version = "0.13", features = ["client", "server", "sha1_smol", "rand"] }
+
+# Windows local transport: named-pipe creation with a restrictive security
+# descriptor and token-SID admission. Kept target-scoped so macOS and Linux
+# builds never depend on Windows FFI crates.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Environment",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

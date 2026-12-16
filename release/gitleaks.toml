@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Historical Portal status fixture: a public run identifier, not an authentication credential"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''(^|/)third_party/portal/crates/portal-cas/src/policy/records\.rs$''']
+regexes = ['''^1f6a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667$''']
+

@@ -1,0 +1,17 @@
+[package]
+name = "aster-config"
+version = "0.3.450"
+edition = "2024"
+rust-version.workspace = true
+description = "The shared Aster operator configuration (`~/.aster/config.toml`): profiles and @aster service settings, for every Aster tool."
+license.workspace = true
+repository = "https://github.com/GetAster/ax"
+publish = false
+
+# Deliberately tiny: any Aster tool can depend on it without a CLI stack.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+target/
+dist/
+node_modules/
+.runtime/
+*.db
+*.db-shm
+*.db-wal
+
+# Local build, benchmark and security evidence
+.artifacts/
+
+# Cloudflare Workers build output (site/.cloudflare)
+.cloudflare/
+
+# Generated release inventories
+*.cdx.json
+/agent.ax.env
+
+/agent.ax.toml

@@ -1,0 +1,27 @@
+[package]
+name = "ax-workspace"
+version = "0.3.645"
+edition = "2024"
+rust-version.workspace = true
+description = "Workspace-transfer authorization and durable Exec job ownership for ax hosts."
+license.workspace = true
+publish = false
+
+[dependencies]
+ax-runtime = { path = "../ax-runtime", features = ["transfer"] }
+aster-exec = { path = "../aster-exec", features = ["service"] }
+async-trait = "0.1"
+redb.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio.workspace = true
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "aster-cli-kit"
+version = "0.3.456"
+edition = "2024"
+rust-version.workspace = true
+description = "Shared conventions for the Aster CLI and the command families it hosts: errors, exit codes, output, prompts, MCP tools."
+license.workspace = true
+repository = "https://github.com/GetAster/ax"
+publish = false
+
+[features]
+# Preserve platform classifications at the CLI boundary when ax uses this kit.
+platform-errors = ["aster-diagnostics/platform-errors"]
+
+# Dependency policy: default features are off wherever they pull in more
+# than this crate uses; every crate here except clap and anstyle is already
+# in the Aster facade's tree.
+[dependencies]
+aster-diagnostics = { path = "../aster-diagnostics", features = ["library-errors"] }
+anyhow = { workspace = true }
+aster-config = { path = "../aster-config" }
+anstyle = "1"
+clap = { version = "4.6", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "rt", "sync"] }
+unicode-width = "0.2"
+csv = "1"
+
+[lints]
+workspace = true

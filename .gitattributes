@@ -1,0 +1,8 @@
+# Byte-exact fixtures and scripts embedded in the binaries stay LF in every
+# clone. On Windows a global core.autocrlf=true rewrites the working tree to
+# CRLF at checkout: the release-signature fixtures then fail verification and
+# the include_str'd deploy scripts carry CRLF into the shipped bytes (a CRLF
+# remove.sh breaks bash). -text checks these paths out verbatim.
+crates/ax/src/deploy/**/*.sh -text
+crates/ax/src/deploy/**/*.ps1 -text
+release/ax-release.pub -text

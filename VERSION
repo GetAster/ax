@@ -1,0 +1,6 @@
+# Version base for the derived ax version: <major.minor>.<commit-count - offset>.
+# Never edit by hand. The offset is the first-parent commit count of the commit
+# before this file landed: the commit that adds VERSION builds as 0.3.1, and
+# every later commit that changes non-docs files increments the patch. 0.3.0
+# was already served by the preview feed, so the series restarts at patch 1.
+0.3 162

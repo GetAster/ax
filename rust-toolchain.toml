@@ -1,0 +1,14 @@
+# The one place the Rust toolchain for this workspace is chosen. Without a pin
+# every local cargo run uses the host's rustup default, so local and CI builds
+# produce different hashed artifacts and a rustup default upgrade rebuilds the
+# whole workspace with no repository change.
+#
+# 1.100.0 is what CI tests and ships. The combined Aster/Portal static archive records its
+# compiler identity and is tested with this consumer toolchain.
+# `rust-version = "1.96"` in Cargo.toml is the minimum floor, not the pin.
+[toolchain]
+channel = "1.100.0"
+# CI runs `cargo fmt --all -- --check` and clippy as release gates; a pinned
+# channel without them turns those into missing-component errors.
+components = ["clippy", "rustfmt"]
+profile = "minimal"
